@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprenda Hardware e Software Interativo</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f4f8;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+    header {
+        background: #4CAF50;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+    h1, h2 {
+        margin: 0;
+    }
+    section {
+        padding: 20px;
+    }
+    .card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    button {
+        background: #4CAF50;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    button:hover {
+        background: #45a049;
+    }
+    .resultado {
+        margin-top: 15px;
+        padding: 15px;
+        background: #e7f5e7;
+        border-radius: 5px;
+    }
+    .drag-item {
+        padding: 10px;
+        margin: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background: #f9f9f9;
+        cursor: grab;
+        display: inline-block;
+    }
+    .drop-zone {
+        min-height: 100px;
+        border: 2px dashed #4CAF50;
+        border-radius: 10px;
+        padding: 10px;
+        margin: 10px 0;
+        text-align: center;
+        background: #f0fff0;
+    }
+    .correct {
+        background: #d4edda !important;
+        border: 1px solid #28a745;
+        color: #155724;
+    }
+    .wrong {
+        background: #f8d7da !important;
+        border: 1px solid #dc3545;
+        color: #721c24;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Aprenda Hardware e Software</h1>
+    <p>Interativo, com exemplos e mini-jogos!</p>
+</header>
+
+<section>
+    <div class="card">
+        <h2>O que é Hardware?</h2>
+        <p>Hardware é a parte física do computador, tudo que você pode tocar.</p>
+        <button onclick="mostrarExemplo('hardware')">Ver exemplos práticos</button>
+        <div id="hardware" class="resultado"></div>
+    </div>
+
+    <div class="card">
+        <h2>O que é Software?</h2>
+        <p>Software é a parte lógica, os programas que dizem ao hardware o que fazer.</p>
+        <button onclick="mostrarExemplo('software')">Ver exemplos práticos</button>
+        <div id="software" class="resultado"></div>
+    </div>
+
+    <div class="card">
+        <h2>Interação: Descubra se é Hardware ou Software</h2>
+        <p>Arraste os itens para a categoria correta:</p>
+        <div id="itens">
+            <div class="drag-item" draggable="true" data-type="hardware">Teclado</div>
+            <div class="drag-item" draggable="true" data-type="hardware">Mouse</div>
+            <div class="drag-item" draggable="true" data-type="hardware">Monitor</div>
+            <div class="drag-item" draggable="true" data-type="hardware">Placa-mãe</div>
+            <div class="drag-item" draggable="true" data-type="hardware">Impressora</div>
+            <div class="drag-item" draggable="true" data-type="software">Sistema Operacional</div>
+            <div class="drag-item" draggable="true" data-type="software">Navegador</div>
+            <div class="drag-item" draggable="true" data-type="software">Editor de Texto</div>
+            <div class="drag-item" draggable="true" data-type="software">Jogos</div>
+            <div class="drag-item" draggable="true" data-type="software">Aplicativo de Mensagem</div>
+        </div>
+        <h3>Arraste para:</h3>
+        <div class="drop-zone" id="hardware-zone" data-accept="hardware">Hardware</div>
+        <div class="drop-zone" id="software-zone" data-accept="software">Software</div>
+        <div id="feedback" class="resultado"></div>
+    </div>
+</section>
+
+<script>
+function mostrarExemplo(tipo) {
+    let exemplos = '';
+    if(tipo === 'hardware') {
+        exemplos = `
+        <ul>
+            <li>Teclado: Permite digitar comandos.</li>
+            <li>Mouse: Controla o ponteiro na tela.</li>
+            <li>Monitor: Mostra imagens e vídeos.</li>
+            <li>Placa-mãe: Conecta todos os componentes.</li>
+            <li>Impressora: Produz cópias físicas de documentos.</li>
+            <li>Gabinete: Protege os componentes internos.</li>
+            <li>HD/SSD: Armazena dados.</li>
+            <li>Placa de vídeo: Processa gráficos para o monitor.</li>
+            <li>Memória RAM: Guarda temporariamente informações em uso.</li>
+        </ul>`;
+        document.getElementById('hardware').innerHTML = exemplos;
+    } else if(tipo === 'software') {
+        exemplos = `
+        <ul>
+            <li>Sistema Operacional: Windows, Linux, macOS.</li>
+            <li>Navegador: Chrome, Firefox, Edge.</li>
+            <li>Editor de Texto: Word, Google Docs.</li>
+            <li>Jogos: Minecraft, Fortnite.</li>
+            <li>Aplicativos de Mensagem: WhatsApp, Telegram.</li>
+            <li>Editor de Imagem: Photoshop, GIMP.</li>
+            <li>Planilhas: Excel, Google Sheets.</li>
+            <li>Players de Música e Vídeo: Spotify, VLC.</li>
+            <li>Antivírus: Protege o computador de malwares.</li>
+        </ul>`;
+        document.getElementById('software').innerHTML = exemplos;
+    }
+}
+
+// Drag & Drop
+const items = document.querySelectorAll('.drag-item');
+const dropZones = document.querySelectorAll('.drop-zone');
+const feedback = document.getElementById('feedback');
+const listaInicial = document.getElementById('itens');
+
+items.forEach(item => {
+    item.addEventListener('dragstart', dragStart);
+});
+
+dropZones.forEach(zone => {
+    zone.addEventListener('dragover', dragOver);
+    zone.addEventListener('drop', dropItem);
+});
+
+function dragStart(e) {
+    e.dataTransfer.setData('text', e.target.dataset.type + '|' + e.target.innerText);
+    e.dataTransfer.setData('id', e.target.id || Math.random().toString(36).substr(2, 9));
+    e.target.id = e.dataTransfer.getData('id'); // garante ID único
+}
+
+function dragOver(e) {
+    e.preventDefault();
+}
+
+function dropItem(e) {
+    e.preventDefault();
+    const data = e.dataTransfer.getData('text').split('|');
+    const type = data[0];
+    const name = data[1];
+    const itemId = e.dataTransfer.getData('id');
+    const draggedItem = document.getElementById(itemId);
+
+    if(e.currentTarget.dataset.accept === type) {
+        // Correto: move para dentro da zona e fica verde
+        draggedItem.classList.add('correct');
+        draggedItem.classList.remove('wrong');
+        e.currentTarget.appendChild(draggedItem);
+        feedback.innerHTML = `✅ Correto! <b>${name}</b> é ${type.toUpperCase()}.`;
+    } else {
+        // Errado: volta para a lista, fica vermelho temporariamente
+        draggedItem.classList.add('wrong');
+        listaInicial.appendChild(draggedItem);
+        feedback.innerHTML = `❌ Errado! <b>${name}</b> não pertence a esta categoria.<br>
+        ➡ Lembre-se: Hardware é físico, Software são programas.`;
+        
+        setTimeout(() => {
+            draggedItem.classList.remove('wrong');
+        }, 2000);
+    }
+}
+</script>
+
+</body>
+</html>
